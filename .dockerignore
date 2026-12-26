@@ -1,0 +1,13 @@
+.git
+.github
+private
+docs
+**/.env
+**/.env.*
+**/node_modules
+**/__pycache__
+**/.venv
+**/.pytest_cache
+frontend/dist
+frontend/test-results
+frontend/playwright-report

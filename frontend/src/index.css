@@ -1,0 +1,73 @@
+@import "tailwindcss";
+@import "@fontsource-variable/heebo";
+
+/* Palette carried over from the desktop app (UIStyle.cs): a page grey, a dark header
+   and an accent per workspace - blue for the office, green for the field, teal for login. */
+:root {
+  --page: #f1f2f6;
+  --card: #ffffff;
+  --text: #222733;
+  --muted: #6b7280;
+  --border: #d9dde4;
+  --input: #fbfbfd;
+
+  --header: #0d47a1;
+  --header-soft: #c8d3e3;
+  --accent: #1976d2;
+  --accent-hover: #14559a;
+  --chip: #e3eefa;
+}
+
+[data-theme="field"] {
+  --header: #1b5e20;
+  --header-soft: #c9e2cb;
+  --accent: #2e7d32;
+  --accent-hover: #245f27;
+  --chip: #e3f2e5;
+}
+
+[data-theme="login"] {
+  --header: #0b8481;
+  --accent: #0ea5a3;
+  --accent-hover: #0b8481;
+  --chip: #e0f5f4;
+}
+
+@theme inline {
+  --font-sans: "Heebo Variable", "Segoe UI", Arial, sans-serif;
+  --color-page: var(--page);
+  --color-card: var(--card);
+  --color-ink: var(--text);
+  --color-muted: var(--muted);
+  --color-line: var(--border);
+  --color-field: var(--input);
+  --color-header: var(--header);
+  --color-header-soft: var(--header-soft);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-chip: var(--chip);
+}
+
+html,
+body {
+  background: var(--page);
+  color: var(--text);
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  font-family: var(--font-sans);
+}
+
+/* Phone numbers, serials and plates are LTR runs inside RTL text */
+.ltr {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
