@@ -7,6 +7,8 @@ The label is a fault reported on the device after the previous visit and up to t
 Only ids, dates, types and counts are read - no names, phones or addresses.
 """
 
+from datetime import date
+
 import pandas as pd
 from sqlalchemy import create_engine, text
 
@@ -109,6 +111,17 @@ def build_features(devices: pd.DataFrame, visits: pd.DataFrame, faults: pd.DataF
             )
     table = pd.DataFrame(rows, columns=["device_id", "date", "label", *FEATURES])
     return table.sort_values(["date", "device_id"], ignore_index=True)
+
+
+def next_visit_rows(
+    devices: pd.DataFrame, visits: pd.DataFrame, faults: pd.DataFrame, on: date | None = None
+) -> pd.DataFrame:
+    """Features of a visit that has not happened yet: one row per visited device, as of `on` (today)."""
+    on = on or date.today()
+    past = visits[pd.to_datetime(visits["work_date"]) < pd.Timestamp(on)]
+    planned = pd.DataFrame({"device_id": past["device_id"].unique(), "work_date": on, "quantity": 0})
+    table = build_features(devices, pd.concat([past, planned], ignore_index=True), faults)
+    return table[table["date"] == pd.Timestamp(on)].drop(columns="label").reset_index(drop=True)
 
 
 def split_by_time(

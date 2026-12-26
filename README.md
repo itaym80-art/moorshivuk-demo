@@ -21,11 +21,8 @@ npm ci && npm run dev
 Demo users sign in by phone: 0500000001 (operations), 0500000002 (technician),
 0500000003 (producer), 0500000004 (marketing), with the password you chose.
 
-## Fault-risk model
+## Fault-risk model and question agent
 
-[ml/](ml/README.md): feature pipeline and a PyTorch network compared with logistic regression
-([results](ml/reports/metrics.md)).
-
-## Roadmap (not built yet)
-
-- An LLM agent that answers questions over Postgres through fixed read-only queries
+[ml/](ml/README.md): feature pipeline, a PyTorch network compared with logistic regression
+([results](ml/reports/metrics.md)), and a local LLM agent that answers Hebrew questions through
+fixed read-only queries ([evaluation](ml/reports/agent-qwen3.5-4b.md)).

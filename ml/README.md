@@ -1,4 +1,4 @@
-# Fault-risk model
+# Fault-risk model and question agent
 
 Question: **if we arrive at this device on this date, will there be a fault?**
 The use: put the riskiest devices first in the weekly plan.
@@ -33,3 +33,24 @@ uv run pytest
 - The fault rate is higher in the newer periods than in the training period (devices age, and a
   device that failed tends to fail again), so a model used over time would need retraining.
 - Faults that are not linked to a device are left out.
+
+## Question agent
+
+Ask in Hebrew, and get rows from the database. It runs on your computer with
+[Ollama](https://ollama.com), so nothing is sent to an outside service.
+
+```bash
+ollama pull qwen3.5:4b
+ML_DATABASE_URL=... uv run python agent.py "לאילו אתרים אין קישור Waze?"
+uv run python eval_agent.py     # how often it picks the right query
+```
+
+- The model only **chooses** one of the fixed queries in `queries.py` and its arguments. It writes
+  no SQL and does not rephrase the results, so it cannot invent rows.
+- Its output is not trusted: unknown arguments are dropped, numbers are limited, and a number is
+  ignored when the question mentions none.
+- Queries run in read-only transactions with a time limit, and select no names of people or phones.
+- "None of these" is a tool of its own, because a small model tends to call something anyway.
+- `risky_devices` uses the logistic regression from above.
+- Results of the evaluation: [reports/agent-qwen3.5-4b.md](reports/agent-qwen3.5-4b.md). The set is
+  small, so read the scores as a sanity check.

@@ -4,7 +4,7 @@ from datetime import date, timedelta
 
 import pandas as pd
 
-from features import build_features, split_by_time
+from features import build_features, next_visit_rows, split_by_time
 
 START = date(2025, 1, 1)
 
@@ -63,3 +63,13 @@ def test_split_keeps_time_order_and_whole_dates():
     assert len(train) + len(val) + len(test) == len(table)
     assert train["date"].max() < val["date"].min()
     assert val["date"].max() < test["date"].min()
+
+
+def test_next_visit_uses_all_past_visits_and_no_future_ones():
+    devices, visits, faults = tables([50])
+
+    rows = next_visit_rows(devices, visits, faults, on=day(80))
+
+    row = rows.iloc[0]
+    assert (row["past_visits"], row["days_since_visit"], row["faults_total"]) == (3, 15, 1)
+    assert "label" not in rows.columns

@@ -109,6 +109,8 @@ def main() -> None:
                 route_group=route_for_city(city),
                 scent_id=rng.choice(scents).id,
                 ladder_required=rng.choices(list(Ladder), weights=[6, 2, 1, 1])[0],
+                # A made-up link; some sites are left without one, as happens in real life
+                waze_url=f"https://waze.com/ul?q=demo-{i + 1}" if i % 6 else None,
             )
             db.add(site)
             db.flush()
@@ -161,6 +163,8 @@ def main() -> None:
                     ):
                         history[device.id].append(day)
                         faults += 1
+                        # Faults of the last weeks are still waiting to be handled
+                        is_open = (date.today() - day).days <= 21
                         db.add(
                             Fault(
                                 site_id=site.id,
@@ -171,10 +175,10 @@ def main() -> None:
                                 reported_at=at_noon(day),
                                 severity=rng.choices(list(FaultSeverity), weights=[5, 3, 2])[0],
                                 description="תקלה מדומה במכשיר",
-                                status=FaultStatus.RESOLVED,
-                                resolved_at=at_noon(day),
-                                resolved_by_id=technician.id,
-                                resolved_visit_id=visit.id,
+                                status=FaultStatus.OPEN if is_open else FaultStatus.RESOLVED,
+                                resolved_at=None if is_open else at_noon(day),
+                                resolved_by_id=None if is_open else technician.id,
+                                resolved_visit_id=None if is_open else visit.id,
                             )
                         )
                 previous = day
