@@ -5,6 +5,8 @@ work orders that work offline, visit documentation, faults and reports.
 
 FastAPI + SQLAlchemy + PostgreSQL, React + TypeScript + Tailwind (PWA), pytest, Vitest, Playwright.
 
+**Live demo:** https://scentops-demo.onrender.com (free hosting: the first load can take about a minute). Sign-in details are available on request.
+
 **All data in this repository is made up.** `backend/scripts/generate_demo_data.py` creates it.
 
 ## Run
