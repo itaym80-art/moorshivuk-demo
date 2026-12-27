@@ -28,6 +28,6 @@ COPY --from=frontend /app/frontend/dist /app/frontend/dist
 RUN useradd --create-home app
 USER app
 
-# Render sets $PORT. Migrations run on every start (free plan has no pre-deploy step).
+# Render sets $PORT. Migrations run on every start; the demo data is added once when DEMO_SEED_ON_START=1 (free plan has no pre-deploy step).
 # --proxy-headers: the real client IP (login throttle) and https scheme come from Render's proxy.
-CMD ["sh", "-c", "alembic upgrade head && exec uvicorn app.main:app --host 0.0.0.0 --port ${PORT:-8000} --proxy-headers --forwarded-allow-ips='*'"]
+CMD ["sh", "-c", "alembic upgrade head && python -m scripts.seed_if_empty && exec uvicorn app.main:app --host 0.0.0.0 --port ${PORT:-8000} --proxy-headers --forwarded-allow-ips='*'"]

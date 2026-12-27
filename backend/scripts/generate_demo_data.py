@@ -68,7 +68,7 @@ def at_noon(day: date) -> datetime:
 
 def main() -> None:
     name = engine.url.database or ""
-    if not name.endswith(("_demo", "_test")):
+    if not name.endswith(("_demo", "_test")) and os.environ.get("ALLOW_DEMO_SEED_ANY_DB") != "1":
         raise SystemExit("Refusing to run: the database name must end with '_demo' or '_test'.")
     password = os.environ.get("DEMO_PASSWORD")
     if not password or len(password) < 8:
