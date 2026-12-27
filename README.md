@@ -9,6 +9,23 @@ FastAPI + SQLAlchemy + PostgreSQL, React + TypeScript + Tailwind (PWA), pytest, 
 
 **All data in this repository is made up.** `backend/scripts/generate_demo_data.py` creates it.
 
+## Screenshots
+
+Operations manager (desktop):
+
+| Home | Faults report |
+|---|---|
+| ![Home](docs/screenshots/ops-home.png) | ![Faults report](docs/screenshots/ops-fault-report.png) |
+| ![Sites](docs/screenshots/ops-sites.png) | ![Devices](docs/screenshots/ops-devices.png) |
+
+Weekly plan:
+
+![Weekly plan](docs/screenshots/ops-weekly-plan.png)
+
+Technician (phone):
+
+<img src="docs/screenshots/tech-home.png" width="260" alt="Technician home"> <img src="docs/screenshots/tech-work-order.png" width="260" alt="Work order">
+
 ## Run
 
 ```bash
