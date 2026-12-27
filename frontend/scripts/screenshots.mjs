@@ -50,7 +50,12 @@ for (const { phone, mobile, pages } of shots) {
   await page.getByLabel('מספר טלפון').fill(phone)
   await page.getByLabel('סיסמה').fill(password)
   await page.getByRole('button', { name: 'כניסה' }).click()
-  await page.waitForURL((u) => !u.pathname.endsWith('/login'), { timeout: 60_000 })
+  try {
+    await page.waitForURL((u) => !u.pathname.endsWith('/login'), { timeout: 60_000, waitUntil: 'commit' })
+  } catch {
+    const shown = (await page.locator('[role="alert"]').allInnerTexts()).join(' | ')
+    throw new Error(`Sign-in did not go through for ${phone}. Page says: ${shown || '(nothing)'}. Check the password; after 5 wrong tries the account is locked for 15 minutes.`)
+  }
   for (const [path, name] of pages) {
     await page.goto(path)
     await page.waitForLoadState('networkidle')
