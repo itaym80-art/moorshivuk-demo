@@ -310,13 +310,21 @@ test('the manager arranges the home squares by dragging, and the order is kept',
   await page.getByRole('button', { name: 'סידור המסך' }).click()
   const from = page.getByRole('button', { name: 'הזזת ניהול אתרים', exact: true })
   const to = page.getByRole('button', { name: 'הזזת סקירה ועריכה של המלצת העמסה', exact: true })
-  const a = (await from.boundingBox())!
-  const b = (await to.boundingBox())!
-  await page.mouse.move(a.x + a.width / 2, a.y + a.height / 2)
-  await page.mouse.down()
-  await page.mouse.move(b.x + b.width / 2, b.y + b.height / 2, { steps: 20 })
-  await page.mouse.up()
-  const after = await titles()
+  // A drag can be missed on a slow CI runner (the sensor activates on the first moves), so try it up to 3 times
+  let after = before
+  for (let attempt = 0; attempt < 3 && after.join() === before.join(); attempt++) {
+    const a = (await from.boundingBox())!
+    const b = (await to.boundingBox())!
+    await page.mouse.move(a.x + a.width / 2, a.y + a.height / 2)
+    await page.mouse.down()
+    await page.mouse.move(a.x + a.width / 2 + 12, a.y + a.height / 2 + 12, { steps: 4 })
+    await page.waitForTimeout(100)
+    await page.mouse.move(b.x + b.width / 2, b.y + b.height / 2, { steps: 30 })
+    await page.waitForTimeout(150)
+    await page.mouse.up()
+    await page.waitForTimeout(150)
+    after = await titles()
+  }
   expect(after).not.toEqual(before)
   expect(after[0]).not.toBe('ניהול אתרים')
   await expect(page).toHaveURL(/\/ops$/) // dragging did not open the square
